@@ -77,14 +77,13 @@ algorithms in the respective task.
 For comparison purposes, we use the following baseline algorithms.
 
 * virtual best solver
-* single best solver by overall performance (FIXME be more specific)
+* single best solver by number of times it had the best performance
 * single best solver by PAR10 score
 * single best solver by number of successful solver runs
 
 ### Model building in LLAMA
 
-The model building functions in LLAMA were used with their default parameters.
-FIXME: Didnt we mention the above sentence (default values) already in paragraph above?
+The model building functions in LLAMA were also used with their default parameters.
 
 In all cases, LLAMA's normalize() function was used to normalize the feature
 vectors before passing them to the machine learning models.
