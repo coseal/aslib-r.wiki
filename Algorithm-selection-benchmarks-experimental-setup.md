@@ -16,6 +16,7 @@ repetitions.
 the feature.
 1. Any tasks that have repeated performance measurements are discarded. This
 currently applies to no tasks. (This will be handled very soon in a better manner and example tasks where this occurs will be included).
+1. If the performance measure is runtime and the feature computation luckily presolves the instance, the cost of all algorithms is set to the cost of all feature steps up to the presolving one (note that feature steps are specified in their order of execution). That means that the individual costs of all algorithms are discard for this instance and the all incur the same cost.
 1. If the performance measure is runtime, the cost of feature computation is
 added to the algorithms' performances, unless we are considering only the
 baselines which do not incur feature costs.
@@ -24,7 +25,7 @@ checking whether the run status was OK and the performance value is not NA. If
 the performance measure is runtime and a cutoff value has been specified, any
 algorithm runs that exceed the cutoff when taking the cost of feature
 computation into account are marked as not successful.
-1. The performance value for all not successful runs is set to the cutoff value
+1. The performance value for all not successful algorithm runs is imputed by the cutoff value
 if present, else ten times the maximum performance.
 1. The algorithm selection task data structure is converted to a LLAMA data
 frame.
@@ -90,5 +91,5 @@ vectors before passing them to the machine learning models.
 
 ## Model evaluation
 
-For each trained model, we record the mean number of succesful solver runs in the predictions, the mean PAR10 score for the predictions, and the mean misclassification penalty of the predictions. 
-The averaging is done for all predictions of a certain test set in the cross-validation and then across all test sets (which are usually 10, as we normally evlaue by 10-fold cross-validation).
+For each trained model, we record the mean number of successful solver runs in the predictions, the mean PAR10 score for the predictions, and the mean misclassification penalty of the predictions. 
+The averaging is done for all predictions of a certain test set in the cross-validation and then across all test sets (which are usually 10, as we normally evaluate by 10-fold cross-validation).
