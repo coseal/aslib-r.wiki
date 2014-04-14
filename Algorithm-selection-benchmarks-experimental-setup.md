@@ -1,9 +1,6 @@
-
 # Algorithm selection benchmarks experimental setup
 
-Disclaimer: The experimental setup and results are <strong>not</strong> meant to
-demonstrate the state of the art or the best possible results. They are intended
-as a guide only.
+Disclaimer: While we have structured in the experimental setup and the evaluation procedure in a clean and reasonable manner - both from an algorithm selection and machine learning perspective -, they are meant as a guide. The results are <strong>not</strong> meant to demonstrate the state of the art or the best possible results. Much can be varied an probably be improved, regarding the preprocessing or modelling itself. The repository now offers a structured scientific basis for evaluating exactly such kinds of questions.
 
 ## Software used
 
@@ -18,7 +15,7 @@ repetitions.
 1. NA feature values are imputed by the mean value across all non-NA values for
 the feature.
 1. Any tasks that have repeated performance measurements are discarded. This
-currently applies to no tasks.
+currently applies to no tasks. (This will be handled very soon in a better manner and example tasks where this occurs will be included).
 1. If the performance measure is runtime, the cost of feature computation is
 added to the algorithms' performances, unless we are considering only the
 baselines which do not incur feature costs.
@@ -69,8 +66,9 @@ experiments.
   * FarthestFirst
   * SimpleKMeans
 
-The parameters of all algorithms were left at their default values. For the
-clustering algorithms, the (maximum) number of clusters was set to the number of
+The parameters of all algorithms were left at their default values. 
+(Note that this is a somewhat dubious approach for models like SVMs. Our experimental setup will later include necessary automatic hyperparameter tuning for such models.)
+For the clustering algorithms, the (maximum) number of clusters was set to the number of
 algorithms in the respective task.
 
 ### Baseline algorithms
@@ -78,18 +76,19 @@ algorithms in the respective task.
 For comparison purposes, we use the following baseline algorithms.
 
 * virtual best solver
-* single best solver by overall performance
+* single best solver by overall performance (FIXME be more specific)
 * single best solver by PAR10 score
-* single best solver by number of successes
+* single best solver by number of successful solver runs
 
 ### Model building in LLAMA
 
 The model building functions in LLAMA were used with their default parameters.
+FIXME: Didnt we mention the above sentence (default values) already in paragraph above?
+
 In all cases, LLAMA's normalize() function was used to normalize the feature
 vectors before passing them to the machine learning models.
 
 ## Model evaluation
 
-For each trained model, we record the mean number of successes, the mean PAR10
-score, and the mean misclassification penalty across all problem instances of an
-algorithm selection task.
+For each trained model, we record the mean number of succesful solver runs in the predictions, the mean PAR10 score for the predictions, and the mean misclassification penalty of the predictions. 
+The averaging is done for all predictions of a certain test set in the cross-validation and then across all test sets (which are usually 10, as we normally evlaue by 10-fold cross-validation).
