@@ -13,7 +13,7 @@ The data in each algorithm selection task is preprocessed as follows.
 1. For repeated feature calculations, the mean value is taken across all
 repetitions.
 1. NA feature values are imputed by the mean value across all non-NA values for
-the feature.
+the feature. Note that this is a basic naive approach which might likely be improved upon. 
 1. Any tasks that have repeated performance measurements are discarded. This
 currently applies to no tasks. (This will be handled very soon in a better manner and example tasks where this occurs will be included).
 1. If the performance measure is runtime and the feature computation luckily presolves the instance, the cost of all algorithms is set to the cost of all feature steps up to the presolving one (note that feature steps are specified in their order of execution). That means that the individual costs of all algorithms are discard for this instance and the all incur the same cost.
