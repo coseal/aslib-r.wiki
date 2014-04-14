@@ -1,5 +1,3 @@
-# Algorithm selection benchmarks experimental setup
-
 Disclaimer: While we have structured in the experimental setup and the evaluation procedure in a clean and reasonable manner - both from an algorithm selection and machine learning perspective -, they are meant as a guide. The results are <strong>not</strong> meant to demonstrate the state of the art or the best possible results. Much can be varied an probably be improved, regarding the preprocessing or modelling itself. The repository now offers a structured scientific basis for evaluating exactly such kinds of questions.
 
 ## Software used
@@ -83,7 +81,7 @@ For comparison purposes, we use the following baseline algorithms.
 
 ### Model building in LLAMA
 
-The model building functions in LLAMA were also used with their default parameters.
+The model building functions in LLAMA were also used with their default parameters. That is, the regression model builder for example allows to stack multiple models -- this was not used.
 
 In all cases, LLAMA's normalize() function was used to normalize the feature
 vectors before passing them to the machine learning models.
