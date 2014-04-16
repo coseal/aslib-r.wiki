@@ -1,4 +1,4 @@
-Disclaimer: While we have structured in the experimental setup and the evaluation procedure in a clean and reasonable manner - both from an algorithm selection and machine learning perspective -, they are meant as a guide. The results are <strong>not</strong> meant to demonstrate the state of the art or the best possible results. Much can be varied an probably be improved, regarding the preprocessing or modelling itself. The repository now offers a structured scientific basis for evaluating exactly such kinds of questions.
+Disclaimer: While we have structured in the experimental setup and the evaluation procedure in a clean and reasonable manner - both from an algorithm selection and machine learning perspective -, they are meant as a guide. The results are <strong>not</strong> meant to demonstrate the state of the art or the best possible results. Much can be varied and probably be improved, regarding the preprocessing or modelling itself. The repository now offers a structured scientific basis for evaluating exactly such kinds of questions.
 
 ## Software used
 
@@ -14,7 +14,7 @@ repetitions.
 the feature. Note that this is a basic naive approach which might likely be improved upon. 
 1. Any tasks that have repeated performance measurements are discarded. This
 currently applies to no tasks. (This will be handled very soon in a better manner and example tasks where this occurs will be included).
-1. If the performance measure is runtime and the feature computation luckily presolves the instance, the cost of all algorithms is set to the cost of all feature steps up to the presolving one (note that feature steps are specified in their order of execution). That means that the individual costs of all algorithms are discard for this instance and the all incur the same cost.
+1. If the performance measure is runtime and the feature computation presolves the instance, the cost of all algorithms is set to the cost of all feature steps up to the presolving one (note that feature steps are specified in their order of execution). That means that the individual costs of all algorithms are discard for this instance and they all incur the same cost.
 1. If the performance measure is runtime, the cost of feature computation is
 added to the algorithms' performances, unless we are considering only the
 baselines which do not incur feature costs.
@@ -23,8 +23,8 @@ checking whether the run status was OK and the performance value is not NA. If
 the performance measure is runtime and a cutoff value has been specified, any
 algorithm runs that exceed the cutoff when taking the cost of feature
 computation into account are marked as not successful.
-1. The performance value for all not successful algorithm runs is imputed by the cutoff value
-if present, else ten times the maximum performance.
+1. The performance values for all not successful algorithm runs are imputed by the cutoff value
+if present and the performance metric is runtime, else ten times the maximum performance.
 1. The algorithm selection task data structure is converted to a LLAMA data
 frame.
 
@@ -78,6 +78,8 @@ For comparison purposes, we use the following baseline algorithms.
 * single best solver by number of times it had the best performance
 * single best solver by PAR10 score
 * single best solver by number of successful solver runs
+
+The baseline algorithms are not cross validated which gives an optimistic performance estimation of the single best solvers.
 
 ### Model building in LLAMA
 
