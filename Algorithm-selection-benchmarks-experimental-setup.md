@@ -14,16 +14,16 @@ The data in each algorithm selection task is preprocessed as follows.
 the feature.
 1. Any tasks that have repeated performance measurements are discarded as the code is currently not set up to handle them.
 1. Only the default feature steps specified in the scenario are considered.
-1. If the performance measure is runtime and the feature computation presolves the instance, the cost of all algorithms is set to the cost of all feature steps up to the presolving one (note that feature steps are specified in their order of execution). That means that the individual costs of all algorithms are discarded for this instance and they all incur the same cost.
+1. If the performance measure is runtime and the feature computation presolves the instance, the cost of all algorithms is set to the cost of all feature steps up to the presolving one (note that feature steps are specified in their order of execution). That means that the individual costs of all algorithms are discarded for this instance and they all incur the same cost. (Skip this step, if performance measure is quality)
 1. The success for each algorithm on each problem instance is computed by
 checking whether the run status was OK and the performance value is not NA. If
 the performance measure is runtime and a cutoff value has been specified, any
 algorithm runs that exceed the cutoff when taking the cost of feature
-computation into account are marked as not successful.
+computation into account are marked as not successful. (Skip this step, if performance measure is quality)
 1. The performance values for all not successful algorithm runs are imputed to be the cutoff value
 if present and the performance metric is runtime, else ten times the maximum observed value of performance.
 1. The algorithm selection task data structure is converted to a LLAMA data
-frame.
+frame - the data are not changed during the conversion. 
 
 The cross-validation splits defined in the respective tasks are preserved in the
 LLAMA data frame. That is, the model building functions will use these splits
@@ -77,8 +77,7 @@ The baseline algorithms are not cross validated.
 
 The model building functions in LLAMA were also used with their default parameters. That is, the regression model builder for example allows to stack multiple models -- this was not used.
 
-In all cases, LLAMA's normalize() function was used to normalize the feature
-vectors before passing them to the machine learning models.
+In all cases, [LLAMA's normalize()](http://www.rdocumentation.org/packages/llama/functions/normalize) function was used to normalize the feature vectors before passing them to the machine learning models.
 
 ## Model evaluation
 
