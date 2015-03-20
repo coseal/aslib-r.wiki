@@ -58,6 +58,10 @@ The parameters were set as follows.
 
 The tuning procedure uses random sampling of 250 configurations with a nested cross-validation with 3 inner folds and the folds specified in the scenario as the outer folds.
 
+### Solver and feature selection
+
+In addition to the first set of experiments, we performed solver and feature selection using regr.randomForest with a LLAMA regression model. The search procedure was forward selection, models evaluated using PAR10 score, and the search was terminated if the performance difference was less than 1.
+
 ### Baseline algorithms
 
 For comparison purposes, we use the following baseline algorithms.
@@ -67,7 +71,7 @@ For comparison purposes, we use the following baseline algorithms.
 * single best solver by PAR10 score
 * single best solver by number of successful solver runs
 
-The baseline algorithms are not cross validated which gives an optimistic performance estimation of the single best solvers.
+The baseline algorithms are not cross validated.
 
 ### Model building in LLAMA
 
@@ -78,7 +82,7 @@ vectors before passing them to the machine learning models.
 
 ## Model evaluation
 
-For each trained model, we record the mean number of successful solver runs in the predictions, the mean PAR10 score for the predictions, and the mean misclassification penalty of the predictions. 
+For each trained model, we record the fraction of successful solver runs in the predictions, the mean PAR10 score for the predictions, and the mean misclassification penalty of the predictions. 
 The averaging is done for all predictions of a certain test set in the cross-validation and then across all test sets (which are usually 10, as we normally evaluate by 10-fold cross-validation).
 
-1. For the non-baseline models, feature computation costs for the default groups are added to the performance value (if it is runtime) of the chosen solver.
+For the non-baseline models, feature computation costs for the default groups are added to the performance value (if it is runtime) of the chosen solver.
