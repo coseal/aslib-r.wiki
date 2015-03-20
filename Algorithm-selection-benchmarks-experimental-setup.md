@@ -4,12 +4,12 @@ Disclaimer: While we have structured in the experimental setup and the evaluatio
 
 The experiments use the [LLAMA algorithm selection system](https://bitbucket.org/lkotthoff/llama) and the [mlr machine learning toolbox](https://github.com/berndbischl/mlr).
 
+Note that repeated runs (of algorithms and feature computations) are *not handled at all* at the moment. If they occur in the data, the code will stop with an error message.
+
 ## Data preprocessing
 
 The data in each algorithm selection task is preprocessed as follows.
 
-1. For repeated feature calculations, the mean value is taken across all
-repetitions.
 1. Completely constant features are removed. One cannot learn from them.
 1. NA feature values are imputed by the mean value across all non-NA values for
 the feature. Note that this is a basic naive approach which might likely be improved upon. 
